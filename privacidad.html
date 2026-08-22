@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Política de Privacidad | TodoExpress</title>
+
+    <style>
+
+        /* ==============================
+           CONFIGURACIÓN GENERAL
+        ============================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #ffffff;
+            color: #333333;
+            line-height: 1.7;
+        }
+
+
+        /* ==============================
+           ENCABEZADO
+        ============================== */
+
+        header {
+            width: 100%;
+            background: #ffffff;
+            padding: 22px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .logo {
+            width: 260px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .titulo-header {
+            text-align: right;
+        }
+
+        .titulo-header h1 {
+            color: #11194d;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .titulo-header p {
+            color: #777777;
+            font-size: 14px;
+        }
+
+
+        /* ==============================
+           BARRA DE COLORES
+        ============================== */
+
+        .decoracion {
+            width: 100%;
+            height: 6px;
+
+            background: linear-gradient(
+                to right,
+                #ed168c 0%,
+                #ed168c 40%,
+                #f9b51c 40%,
+                #f9b51c 60%,
+                #2196d3 60%,
+                #2196d3 100%
+            );
+        }
+
+
+        /* ==============================
+           TÍTULO PRINCIPAL
+        ============================== */
+
+        .titulo {
+            text-align: center;
+            padding: 55px 20px 35px;
+            background: #ffffff;
+        }
+
+        .titulo h2 {
+            color: #11194d;
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .titulo h2 span {
+            color: #ed168c;
+        }
+
+        .titulo p {
+            color: #666666;
+            font-size: 16px;
+            max-width: 750px;
+            margin: auto;
+        }
+
+
+        /* ==============================
+           CONTENIDO PRINCIPAL
+        ============================== */
+
+        main {
+            width: 100%;
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 10px 30px 60px;
+        }
+
+
+        /* ==============================
+           INTRODUCCIÓN
+        ============================== */
+
+        .introduccion {
+            padding: 25px 0 30px;
+            margin-bottom: 10px;
+
+            border-bottom: 2px solid #eeeeee;
+        }
+
+        .introduccion h2 {
+            color: #11194d;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .introduccion h2::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 25px;
+            background: #ed168c;
+            border-radius: 10px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .introduccion p {
+            color: #555555;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .introduccion strong {
+            color: #ed168c;
+        }
+
+
+        /* ==============================
+           SECCIONES DE LA POLÍTICA
+        ============================== */
+
+        .seccion {
+            padding: 30px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .seccion:last-of-type {
+            border-bottom: none;
+        }
+
+        .seccion h2 {
+            color: #ed168c;
+            font-size: 21px;
+            margin-bottom: 13px;
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .seccion h2::before {
+            content: "";
+            width: 7px;
+            height: 23px;
+            background: #2196d3;
+            border-radius: 8px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .seccion p {
+            color: #444444;
+            font-size: 16px;
+            line-height: 1.85;
+            margin-bottom: 10px;
+        }
+
+
+        /* ==============================
+           LISTAS
+        ============================== */
+
+        .seccion ul {
+            margin: 15px 0 5px 20px;
+            padding-left: 20px;
+        }
+
+        .seccion li {
+            color: #444444;
+            margin-bottom: 8px;
+            padding-left: 5px;
+        }
+
+        .seccion li::marker {
+            color: #f9b51c;
+            font-size: 18px;
+        }
+
+
+        /* ==============================
+           CONTACTO
+        ============================== */
+
+        .contacto {
+            margin-top: 30px;
+            padding: 32px 35px;
+
+            background: #11194d;
+
+            border-radius: 14px;
+
+            color: white;
+        }
+
+        .contacto h2 {
+            color: #ffffff;
+        }
+
+        .contacto h2::before {
+            background: #f9b51c;
+        }
+
+        .contacto p {
+            color: #eeeeee;
+        }
+
+        .contacto strong {
+            color: #f9b51c;
+        }
+
+
+        /* ==============================
+           ACTUALIZACIÓN
+        ============================== */
+
+        .actualizacion {
+            text-align: center;
+            margin-top: 35px;
+            color: #777777;
+            font-size: 14px;
+        }
+
+        .actualizacion span {
+            color: #ed168c;
+            font-weight: bold;
+        }
+
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            width: 100%;
+            background: #11194d;
+            color: #ffffff;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 20px;
+        }
+
+        .footer-logo {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .footer-logo span {
+            color: #ed168c;
+        }
+
+        footer p {
+            margin: 6px 0;
+            font-size: 14px;
+            color: #dcdcdc;
+        }
+
+        footer .frase {
+            color: #ffffff;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        footer .derechos {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            font-size: 13px;
+            color: #bbbbbb;
+        }
+
+        footer strong {
+            color: #ed168c;
+        }
+
+
+        /* ==============================
+           TABLET
+        ============================== */
+
+        @media (max-width: 850px) {
+
+            header {
+                padding: 20px 5%;
+            }
+
+            .logo {
+                width: 220px;
+            }
+
+            .titulo-header h1 {
+                font-size: 24px;
+            }
+
+            .titulo h2 {
+                font-size: 32px;
+            }
+
+            main {
+                padding-left: 6%;
+                padding-right: 6%;
+            }
+        }
+
+
+        /* ==============================
+           CELULAR
+        ============================== */
+
+        @media (max-width: 650px) {
+
+            header {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .logo {
+                width: 230px;
+            }
+
+            .titulo-header {
+                text-align: center;
+            }
+
+            .titulo-header h1 {
+                font-size: 23px;
+            }
+
+            .titulo-header p {
+                font-size: 13px;
+            }
+
+            .titulo {
+                padding: 40px 20px 25px;
+            }
+
+            .titulo h2 {
+                font-size: 29px;
+            }
+
+            .titulo p {
+                font-size: 14px;
+            }
+
+            main {
+                padding: 10px 6% 45px;
+            }
+
+            .introduccion {
+                padding-top: 20px;
+            }
+
+            .introduccion h2 {
+                font-size: 21px;
+            }
+
+            .seccion {
+                padding: 27px 0;
+            }
+
+            .seccion h2 {
+                font-size: 19px;
+            }
+
+            .seccion p,
+            .introduccion p {
+                font-size: 15px;
+                line-height: 1.75;
+            }
+
+            .contacto {
+                padding: 27px 22px;
+            }
+
+            footer {
+                padding: 30px 15px;
+            }
+        }
+
+
+        /* ==============================
+           CELULARES PEQUEÑOS
+        ============================== */
+
+        @media (max-width: 400px) {
+
+            .logo {
+                width: 200px;
+            }
+
+            .titulo h2 {
+                font-size: 25px;
+            }
+
+            .seccion h2 {
+                font-size: 18px;
+            }
+
+            .contacto {
+                padding: 25px 18px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ==============================
+         ENCABEZADO
+    ============================== -->
+
+    <header>
+
+        <img
+            src="logo_banner.jpeg"
+            alt="Logo TodoExpress"
+            class="logo"
+        >
+
+        <div class="titulo-header">
+
+            <h1>Política de Privacidad</h1>
+
+            <p>
+                Comprometidos con la protección de tu información
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- BARRA DE COLORES -->
+
+    <div class="decoracion"></div>
+
+
+    <!-- ==============================
+         TÍTULO
+    ============================== -->
+
+    <section class="titulo">
+
+        <h2>
+            Tu privacidad es <span>importante</span> para nosotros
+        </h2>
+
+        <p>
+            En TodoExpress trabajamos para proteger y manejar
+            responsablemente la información personal de nuestros usuarios.
+        </p>
+
+    </section>
+
+
+    <!-- ==============================
+         CONTENIDO
+    ============================== -->
+
+    <main>
+
+
+        <!-- INTRODUCCIÓN -->
+
+        <section class="introduccion">
+
+            <h2>
+                Compromiso con tu privacidad
+            </h2>
+
+            <p>
+                En <strong>TodoExpress</strong> nos comprometemos a proteger
+                la privacidad y la información personal de nuestros clientes
+                y usuarios. Esta Política de Privacidad explica qué
+                información podemos recopilar, cómo la utilizamos, cómo la
+                protegemos y cuáles son los derechos de nuestros usuarios.
+            </p>
+
+            <p>
+                Al utilizar nuestro sitio web, realizar una compra, completar
+                un formulario o comunicarse con nosotros mediante nuestros
+                canales oficiales, el usuario acepta las prácticas descritas
+                en esta Política de Privacidad.
+            </p>
+
+        </section>
+
+
+        <!-- 1 -->
+
+        <section class="seccion">
+
+            <h2>
+                1. Información que recopilamos
+            </h2>
+
+            <p>
+                Para ofrecer nuestros productos y servicios de manera
+                adecuada, TodoExpress puede recopilar diferentes tipos de
+                información proporcionada directamente por los usuarios.
+            </p>
+
+            <p>
+                Entre la información que podemos recopilar se encuentra:
+            </p>
+
+            <ul>
+
+                <li>Nombre completo.</li>
+
+                <li>Número de teléfono.</li>
+
+                <li>Dirección de entrega.</li>
+
+                <li>Correo electrónico, cuando sea proporcionado.</li>
+
+                <li>Información relacionada con los pedidos realizados.</li>
+
+                <li>Productos seleccionados o adquiridos.</li>
+
+                <li>Información proporcionada mediante formularios de contacto.</li>
+
+                <li>Mensajes o consultas enviadas al equipo de TodoExpress.</li>
+
+                <li>Información necesaria para brindar atención al cliente.</li>
+
+            </ul>
+
+            <p>
+                TodoExpress procurará recopilar únicamente la información
+                necesaria para proporcionar sus servicios y atender las
+                solicitudes realizadas por los usuarios.
+            </p>
+
+        </section>
+
+
+        <!-- 2 -->
+
+        <section class="seccion">
+
+            <h2>
+                2. Información relacionada con los pedidos
+            </h2>
+
+            <p>
+                Cuando un usuario realiza un pedido, podemos utilizar la
+                información proporcionada para identificar el pedido,
+                preparar los productos solicitados, coordinar la entrega y
+                comunicarnos con el cliente cuando sea necesario.
+            </p>
+
+            <p>
+                La información relacionada con los pedidos podrá incluir
+                los productos seleccionados, cantidades, dirección de
+                entrega, información de contacto y cualquier indicación
+                proporcionada por el cliente para facilitar la entrega.
+            </p>
+
+            <p>
+                Esta información será utilizada exclusivamente para gestionar
+                y brindar correctamente el servicio solicitado.
+            </p>
+
+        </section>
+
+
+        <!-- 3 -->
+
+        <section class="seccion">
+
+            <h2>
+                3. Uso de la información
+            </h2>
+
+            <p>
+                La información recopilada por TodoExpress puede ser utilizada
+                para diferentes finalidades relacionadas con nuestros servicios.
+            </p>
+
+            <ul>
+
+                <li>Procesar y gestionar pedidos.</li>
+
+                <li>Coordinar las entregas.</li>
+
+                <li>Comunicarnos con nuestros clientes.</li>
+
+                <li>Responder consultas y solicitudes.</li>
+
+                <li>Brindar atención al cliente.</li>
+
+                <li>Confirmar información relacionada con los pedidos.</li>
+
+                <li>Mejorar nuestros productos y servicios.</li>
+
+                <li>Mejorar la experiencia de navegación en nuestro sitio web.</li>
+
+                <li>Detectar errores o problemas técnicos.</li>
+
+                <li>Mantener el correcto funcionamiento de la plataforma.</li>
+
+                <li>Informar sobre cambios importantes relacionados con nuestros servicios.</li>
+
+            </ul>
+
+            <p>
+                TodoExpress no utilizará la información personal para fines
+                diferentes a los relacionados con la prestación de nuestros
+                servicios, salvo cuando sea necesario y permitido por las
+                disposiciones aplicables.
+            </p>
+
+        </section>
+
+
+        <!-- 4 -->
+
+        <section class="seccion">
+
+            <h2>
+                4. Protección de los datos personales
+            </h2>
+
+            <p>
+                En TodoExpress consideramos importante proteger la información
+                proporcionada por nuestros usuarios.
+            </p>
+
+            <p>
+                Por esta razón, procuramos implementar medidas razonables de
+                seguridad para reducir el riesgo de pérdida, acceso no
+                autorizado, modificación, divulgación o uso indebido de la
+                información.
+            </p>
+
+            <p>
+                Sin embargo, ningún sistema de almacenamiento o transmisión
+                de información por Internet puede garantizar una seguridad
+                absoluta. Por ello, recomendamos a nuestros usuarios mantener
+                protegida su información personal y evitar compartir datos
+                confidenciales mediante canales no oficiales.
+            </p>
+
+        </section>
+
+
+        <!-- 5 -->
+
+        <section class="seccion">
+
+            <h2>
+                5. Confidencialidad de la información
+            </h2>
+
+            <p>
+                La información proporcionada por nuestros clientes será
+                tratada de manera confidencial y será utilizada principalmente
+                para las actividades relacionadas con los servicios de
+                TodoExpress.
+            </p>
+
+            <p>
+                El acceso a dicha información deberá limitarse a las personas
+                que necesiten utilizarla para realizar actividades relacionadas
+                con la atención al cliente, gestión de pedidos, entregas o
+                funcionamiento de la plataforma.
+            </p>
+
+            <p>
+                TodoExpress procurará evitar la divulgación innecesaria de
+                información personal.
+            </p>
+
+        </section>
+
+
+        <!-- 6 -->
+
+        <section class="seccion">
+
+            <h2>
+                6. Información compartida con terceros
+            </h2>
+
+            <p>
+                En determinadas situaciones, puede ser necesario compartir
+                información limitada con terceros que participen en la
+                prestación de un servicio solicitado por el usuario.
+            </p>
+
+            <p>
+                Por ejemplo, cuando sea necesario coordinar una entrega,
+                determinados datos de contacto o ubicación podrían ser
+                utilizados por la persona encargada de realizarla.
+            </p>
+
+            <p>
+                Cuando se comparta información, se procurará proporcionar
+                únicamente los datos necesarios para cumplir con la finalidad
+                correspondiente.
+            </p>
+
+            <p>
+                TodoExpress no pretende vender la información personal de sus
+                usuarios a terceros.
+            </p>
+
+        </section>
+
+
+        <!-- 7 -->
+
+        <section class="seccion">
+
+            <h2>
+                7. Cookies y tecnologías similares
+            </h2>
+
+            <p>
+                Nuestro sitio web puede utilizar cookies o tecnologías
+                similares para mejorar la experiencia de navegación de los
+                usuarios.
+            </p>
+
+            <p>
+                Las cookies son pequeños archivos que pueden almacenarse en
+                el dispositivo del usuario cuando visita un sitio web.
+                Pueden utilizarse para recordar determinadas preferencias,
+                facilitar la navegación y obtener información general sobre
+                el funcionamiento del sitio.
+            </p>
+
+            <p>
+                El usuario puede configurar su navegador para bloquear o
+                eliminar las cookies. Sin embargo, algunas funciones del
+                sitio podrían no funcionar correctamente si determinadas
+                cookies son desactivadas.
+            </p>
+
+        </section>
+
+
+        <!-- 8 -->
+
+        <section class="seccion">
+
+            <h2>
+                8. Información de navegación
+            </h2>
+
+            <p>
+                Cuando un usuario visita nuestro sitio web, pueden generarse
+                determinados datos técnicos relacionados con la navegación,
+                como el tipo de dispositivo utilizado, navegador, páginas
+                visitadas o información general necesaria para el
+                funcionamiento y seguridad del sitio.
+            </p>
+
+            <p>
+                Esta información puede ayudarnos a identificar problemas
+                técnicos, mejorar el funcionamiento de la página y ofrecer
+                una experiencia de navegación más adecuada.
+            </p>
+
+        </section>
+
+
+        <!-- 9 -->
+
+        <section class="seccion">
+
+            <h2>
+                9. Enlaces a otros sitios web
+            </h2>
+
+            <p>
+                Nuestro sitio web puede contener enlaces hacia páginas,
+                plataformas o servicios externos.
+            </p>
+
+            <p>
+                TodoExpress no es responsable de las políticas de privacidad,
+                contenido o prácticas de seguridad de sitios web que no sean
+                administrados directamente por nosotros.
+            </p>
+
+            <p>
+                Recomendamos a los usuarios revisar las políticas de
+                privacidad correspondientes antes de proporcionar información
+                personal en sitios externos.
+            </p>
+
+        </section>
+
+
+        <!-- 10 -->
+
+        <section class="seccion">
+
+            <h2>
+                10. Comunicaciones con los usuarios
+            </h2>
+
+            <p>
+                TodoExpress podrá comunicarse con los usuarios cuando sea
+                necesario para gestionar pedidos, responder consultas,
+                confirmar información o proporcionar información relacionada
+                con los servicios solicitados.
+            </p>
+
+            <p>
+                Las comunicaciones podrán realizarse mediante los medios de
+                contacto proporcionados por el usuario, como teléfono,
+                correo electrónico u otros canales oficiales disponibles.
+            </p>
+
+            <p>
+                El usuario deberá proporcionar información de contacto
+                correcta para facilitar la comunicación.
+            </p>
+
+        </section>
+
+
+        <!-- 11 -->
+
+        <section class="seccion">
+
+            <h2>
+                11. Conservación de la información
+            </h2>
+
+            <p>
+                TodoExpress procurará conservar la información personal
+                únicamente durante el tiempo necesario para cumplir con las
+                finalidades para las que fue recopilada, gestionar los
+                servicios solicitados y mantener los registros correspondientes.
+            </p>
+
+            <p>
+                Cuando la información ya no sea necesaria, se procurará
+                eliminarla o dejar de utilizarla de acuerdo con las
+                circunstancias y obligaciones aplicables.
+            </p>
+
+        </section>
+
+
+        <!-- 12 -->
+
+        <section class="seccion">
+
+            <h2>
+                12. Derechos del usuario
+            </h2>
+
+            <p>
+                Los usuarios tienen derecho a solicitar información
+                relacionada con los datos personales que hayan proporcionado
+                a TodoExpress.
+            </p>
+
+            <p>
+                Asimismo, pueden solicitar la corrección de información que
+                sea incorrecta, incompleta o que necesite ser actualizada.
+            </p>
+
+            <p>
+                Cuando corresponda, los usuarios también podrán solicitar
+                información sobre el uso de sus datos personales y expresar
+                dudas o inquietudes relacionadas con el tratamiento de su
+                información.
+            </p>
+
+            <p>
+                Las solicitudes deberán realizarse mediante nuestros medios
+                oficiales de contacto.
+            </p>
+
+        </section>
+
+
+        <!-- 13 -->
+
+        <section class="seccion">
+
+            <h2>
+                13. Protección de menores de edad
+            </h2>
+
+            <p>
+                TodoExpress está comprometido con el tratamiento responsable
+                de la información personal.
+            </p>
+
+            <p>
+                Si un menor de edad utiliza nuestros servicios, recomendamos
+                que lo haga con el conocimiento y supervisión de su padre,
+                madre, tutor o responsable.
+            </p>
+
+            <p>
+                No solicitamos intencionalmente información personal
+                innecesaria de menores de edad.
+            </p>
+
+            <p>
+                Si un padre, madre o tutor considera que un menor ha
+                proporcionado información personal sin la debida autorización,
+                puede comunicarse con nosotros para solicitar orientación
+                sobre el manejo de dicha información.
+            </p>
+
+        </section>
+
+
+        <!-- 14 -->
+
+        <section class="seccion">
+
+            <h2>
+                14. Responsabilidad del usuario
+            </h2>
+
+            <p>
+                Los usuarios son responsables de proporcionar información
+                verdadera, actualizada y correcta cuando utilicen nuestros
+                formularios o servicios.
+            </p>
+
+            <p>
+                También deben procurar mantener bajo su control cualquier
+                información personal que utilicen para comunicarse con
+                TodoExpress.
+            </p>
+
+            <p>
+                TodoExpress no será responsable de problemas ocasionados por
+                información incorrecta proporcionada voluntariamente por el
+                usuario.
+            </p>
+
+        </section>
+
+
+        <!-- 15 -->
+
+        <section class="seccion">
+
+            <h2>
+                15. Cambios en la Política de Privacidad
+            </h2>
+
+            <p>
+                TodoExpress puede actualizar esta Política de Privacidad
+                cuando sea necesario para reflejar cambios en nuestros
+                servicios, procesos, tecnologías o prácticas relacionadas
+                con el tratamiento de información.
+            </p>
+
+            <p>
+                Cuando se realicen modificaciones importantes, la versión
+                actualizada será publicada en esta misma sección.
+            </p>
+
+            <p>
+                Recomendamos revisar periódicamente esta página para conocer
+                cualquier cambio realizado.
+            </p>
+
+        </section>
+
+
+        <!-- 16 -->
+
+        <section class="seccion">
+
+            <h2>
+                16. Aceptación de esta Política
+            </h2>
+
+            <p>
+                Al utilizar los servicios de TodoExpress, navegar por nuestro
+                sitio web o proporcionar información mediante nuestros canales
+                oficiales, el usuario reconoce haber leído y comprendido
+                esta Política de Privacidad.
+            </p>
+
+            <p>
+                Si el usuario no está de acuerdo con alguno de los términos
+                descritos, deberá evitar proporcionar información personal
+                que no sea necesaria para realizar una solicitud o utilizar
+                nuestros servicios.
+            </p>
+
+        </section>
+
+
+        <!-- 17 -->
+
+        <section class="seccion contacto">
+
+            <h2>
+                17. Contacto
+            </h2>
+
+            <p>
+                Si tienes alguna pregunta, comentario o inquietud relacionada
+                con esta Política de Privacidad o con el tratamiento de tus
+                datos personales, puedes comunicarte con el equipo de
+                <strong>TodoExpress</strong> mediante nuestros medios oficiales
+                de contacto.
+            </p>
+
+            <p>
+                Nuestro objetivo es atender las consultas de nuestros usuarios
+                y brindar información clara sobre la manera en que manejamos
+                sus datos.
+            </p>
+
+        </section>
+
+
+        <!-- ACTUALIZACIÓN -->
+
+        <div class="actualizacion">
+
+            Última actualización:
+            <span>Agosto de 2026</span>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- ==============================
+         PIE DE PÁGINA
+    ============================== -->
+
+    <footer>
+
+        <div class="footer-logo">
+            Todo<span>Express</span>
+        </div>
+
+        <p class="frase">
+            Todo lo que necesitas, en un solo lugar.
+        </p>
+
+        <p>
+            Gracias por confiar en nosotros.
+        </p>
+
+        <p class="derechos">
+            © 2026 TodoExpress. Todos los derechos reservados.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
