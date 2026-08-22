@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TodoExpress | Tienda Online</title>
+  
+  <link rel="stylesheet" href="todoexpress.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <style>
+    .carrito-modal { display:none; position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.48); }
+    .contenido-carrito { position:absolute; top:0; right:0; width:min(390px,100%); height:100%; overflow:auto; box-sizing:border-box; padding:28px; background:#fff; box-shadow:-3px 0 18px #0003; }
+    .cerrar { float:right; font-size:30px; cursor:pointer; }
+    #lista-carrito { padding:0; list-style:none; }
+    #lista-carrito li { display:flex; align-items:center; gap:7px; padding:12px 0; border-bottom:1px solid #ddd; }
+    #lista-carrito li span { flex:1; }
+    .carrito-accion, #vaciar-carrito { border:0; border-radius:5px; padding:6px 9px; cursor:pointer; }
+    .carrito-accion { background:#eee; }
+    .eliminar-producto { background:#d73535; color:white; }
+  </style>
+
+</head>
+<body>
+
+  <header class="header-fijo">
+
+   
+    <div class="cabecera">
+      <div class="logo">
+        <img src="logo_banner.jpeg" alt="TodoExpress">
+      </div>
+
+      
+
+      <div class="carrito-icono" id="abrirCarrito">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="contador-carrito" class="contador-carrito">0</span>
+      </div>
+    </div>
+
+    <nav>
+      <ul class="menu">
+        <li><a href="#" onclick="mostrarPagina('inicio')">Inicio</a></li>
+        <li><a href="#" onclick="mostrarPagina('ofertas')">Ofertas</a></li>
+        <li><a href="#" onclick="mostrarPagina('novedades')">Novedades</a></li>
+        <li><a href="#" onclick="mostrarPagina('blog')">Blog</a></li>
+        <li><a href="#" onclick="mostrarPagina('contacto')">Contacto</a></li>
+      </ul>
+    </nav>
+
+  </header>
+
+  <div class="contenido-principal">
+
+    <main id="inicio" class="pagina">
+
+      <section class="slider">
+        <div class="slides">
+          <img class="slide activo" src="publicidad1.jpeg" alt="Banner 1">
+          <img class="slide" src="publicidad2.jpeg" alt="Banner 2">
+          <img class="slide" src="publicidad3.jpeg" alt="Banner 3">
+        </div>
+
+        <button class="anterior">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <button class="siguiente">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="puntos">
+          <span class="activo"></span>
+          <span></span>
+          <span></span>
+        </div>
+      </section>
+
+      <section class="categorias">
+        <h2>Explora nuestras categorías</h2>
+        <p>Encuentra todo lo que necesitas en un solo lugar</p>
+
+        <div class="contenedor-categorias">
+
+          <div class="categoria">
+            <i class="fa-solid fa-mobile-screen"></i>
+            <h3>Tecnología</h3>
+            <button onclick="mostrarPagina('tecnologia')">Ver productos</button>
+          </div>
+
+          <div class="categoria">
+            <i class="fa-solid fa-house"></i>
+            <h3>Hogar</h3>
+            <button onclick="mostrarPagina('hogar')">Ver productos</button>
+          </div>
+
+          <div class="categoria">
+            <i class="fa-solid fa-shirt"></i>
+            <h3>Moda</h3>
+            <button onclick="mostrarPagina('moda')">Ver productos</button>
+          </div>
+
+          <div class="categoria">
+            <i class="fa-solid fa-spa"></i>
+            <h3>Belleza</h3>
+            <button onclick="mostrarPagina('belleza')">Ver productos</button>
+          </div>
+
+          <div class="categoria">
+            <i class="fa-solid fa-futbol"></i>
+            <h3>Deportes</h3>
+            <button onclick="mostrarPagina('deportes')">Ver productos</button>
+          </div>
+
+          <div class="categoria">
+            <i class="fa-solid fa-gift"></i>
+            <h3>Regalos</h3>
+            <button onclick="mostrarPagina('regalos')">Ver productos</button>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="productos destacados">
+        <h2>Productos destacados</h2>
+
+        <div class="contenedor-productos">
+
+          <div class="producto">
+            <img src="Samsung A16 várias cores  128gb e 256gb  Confira….jpg" alt="Celular">
+            <h3>Smartphone moderno</h3>
+            <p class="descripcion">Celular con excelente rendimiento y diseño elegante.</p>
+            <p class="precio">L. 5,500</p>
+            <button class="agregar-carrito" data-nombre="Smartphone moderno" data-precio="5500">
+              Agregar al carrito
+            </button>
+          </div>
+
+          <div class="producto">
+            <img src="399553798217622946.jpg" alt="Reloj">
+            <h3>Reloj inteligente</h3>
+            <p class="descripcion">Tecnología para acompañarte todos los días.</p>
+            <p class="precio">L. 1,200</p>
+            <button class="agregar-carrito" data-nombre="Reloj inteligente" data-precio="1200">
+              Agregar al carrito
+            </button>
+          </div>
+
+          <div class="producto">
+            <img src="5559199537712084.jpg" alt="Zapatos">
+            <h3>Zapatos deportivos</h3>
+            <p class="descripcion">Comodidad y estilo para tus actividades.</p>
+            <p class="precio">L. 1,200.00</p>
+            <button class="agregar-carrito" data-nombre="Zapatos deportivos" data-precio="950">
+              Agregar al carrito
+            </button>
+          </div>
+
+          <div class="producto">
+            <img src="Cámara de Seguridad WiFi TP-Link Tapo C200 Full HD Visión Nocturna 360° App Blanco.jpg" alt="Camara">
+            <h3>Cámara digital</h3>
+            <p class="descripcion">Captura tus mejores momentos.</p>
+            <p class="precio">L. 1,000.00</p>
+            <button class="agregar-carrito" data-nombre="Cámara digital" data-precio="3800">
+              Agregar al carrito
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <section id="tecnologia" class="pagina categoria-pagina" style="display:none;">
+      <h2>Tecnología</h2>
+      <div class="contenedor-productos">
+
+        <div class="producto">
+          <img src="wireless airbuds___.jpg" alt="Audífonos">
+          <h3>Audífonos inalámbricos</h3>
+          <p class="precio">L. 850.00</p>
+          <p class="descripcion">Sonido de alta calidad y batería duradera.</p>
+          <button class="agregar-carrito" data-nombre="Audífonos inalámbricos" data-precio="850">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="399553798217622946.jpg" alt="Smartwatch">
+          <h3>Smartwatch deportivo</h3>
+          <p class="precio">L. 1,200.00</p>
+          <p class="descripcion">Controla tus actividades diarias.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="Apple iPad Pro 13-inch (M5).jpg" alt="Smartwatch">
+          <h3>Table Apple ipad pro 13</h3>
+          <p class="precio">L. 4,200.00</p>
+          <p class="descripcion">Ideal para tu trabajo</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="Cámara de Seguridad WiFi TP-Link Tapo C200 Full HD Visión Nocturna 360° App Blanco.jpg" alt="Smartwatch">
+          <h3>Camara de seguridad Wifi</h3>
+          <p class="precio">L. 1,000.00</p>
+          <p class="descripcion">Para mejorar tu seguridad.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="Nikon Monarch 7 10x42 Binoculars.jpg" alt="Smartwatch">
+          <h3>Binoculares</h3>
+          <p class="precio">L. 800.00</p>
+          <p class="descripcion">Observa los paisajes desde largas distacias.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="PowerA Wired Controller for Xbox Series X_S - Black_ USB-C Connection, Xbox Compatibility.jpg" alt="Smartwatch">
+          <h3>Control remoto</h3>
+          <p class="precio">L. 400.00</p>
+          <p class="descripcion">Mejora tu experiencias de los videojuegos.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="Black And Blue Realistic Laptop, Laptop, 3d Laptops, Black Laptop PNG Transparent Image and Clipart for Free Download.jpg" alt="Smartwatch">
+          <h3>Laptop</h3>
+          <p class="precio">L. 12,200.00</p>
+          <p class="descripcion">Ideal para estudiar o trabajar.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="Mercado Libre (1).jpg" alt="Smartwatch">
+          <h3>Celular BLU</h3>
+          <p class="precio">L. 1,200.00</p>
+          <p class="descripcion">Ideal para tu hijo.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+
+      </div>
+    </section>
+
+    <section id="hogar" class="pagina categoria-pagina" style="display:none;">
+      <h2>Hogar</h2>
+      <div class="contenedor-productos">
+
+        <div class="producto">
+          <img src="Liquidificador portátil.jpg" alt="Licuadora">
+          <h3>Licuadora portátil</h3>
+          <p class="precio">L. 350.00</p>
+          <p class="descripcion">Prepara tus bebidas favoritas fácilmente.</p>
+          <button class="agregar-carrito" data-nombre="Licuadora portátil" data-precio="350">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="Rustic Kitchen Theme Ideas & Upcycled Kitchen Decor for Small Spaces.jpg" alt="Organizador">
+          <h3>Organizador para casa</h3>
+          <p class="precio">L. 250.00</p>
+          <p class="descripcion">Mantén tus espacios ordenados.</p>
+          <button class="agregar-carrito" data-nombre="Organizador para casa" data-precio="250">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="25192079162556455.jpg" alt="Smartwatch">
+          <h3>Estufa</h3>
+          <p class="precio">L. 7,500.00</p>
+          <p class="descripcion">Para cocinar tu comida deliciosa.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="29766047532177025.jpg" alt="Smartwatch">
+          <h3>Cubre camas</h3>
+          <p class="precio">L. 270.00</p>
+          <p class="descripcion">le da un toque astetico a tu cuarto.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="2640pcs   1_8L  1500w,   full  new  product.jpg" alt="Smartwatch">
+          <h3>Cafetera</h3>
+          <p class="precio">L. 400.00</p>
+          <p class="descripcion">haz tu delicioso cafe facil y rapido.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="6614730698837321.jpg" alt="Smartwatch">
+          <h3>Pana Regina</h3>
+          <p class="precio">L. 300.00</p>
+          <p class="descripcion">Para guardar tu comida y clasificarlas.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="7318418141906707.jpg" alt="Smartwatch">
+          <h3>Microondas</h3>
+          <p class="precio">L. 3,200.00</p>
+          <p class="descripcion">Para canlentar tus alimentos rapido y facil.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="17521886048537025.jpg" alt="Smartwatch">
+          <h3>Almuadas</h3>
+          <p class="precio">L. 200.00</p>
+          <p class="descripcion">comodas y con calicaturas.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+
+      </div>
+    </section>
+
+    <section id="moda" class="pagina categoria-pagina" style="display:none;">
+      <h2>Moda</h2>
+      <div class="contenedor-productos">
+
+        <div class="producto">
+          <img src="486811040997020613.jpg" alt="Camiseta">
+          <h3>Camiseta Barcelona</h3>
+          <p class="precio">L. 500.00</p>
+          <p class="descripcion">Diseño cómodo y moderno.</p>
+          <button class="agregar-carrito" data-nombre="Camiseta Barcelona" data-precio="500">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="SHEIN.jpg" alt="Pantalón">
+          <h3>Pantalón cargo</h3>
+          <p class="precio">L. 450.00</p>
+          <p class="descripcion">Estilo urbano y resistente.</p>
+          <button class="agregar-carrito" data-nombre="Pantalón cargo" data-precio="450">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="🔥 Nike Air Jordan 4 Retro _Metallic Purple_ (DS _ OG ALL) Nike Air Jordan 4 Retro Kaws.jpg" alt="Smartwatch">
+          <h3>Tenis Nike Air Jordan 4 retro</h3>
+          <p class="precio">L. 1,200.00</p>
+          <p class="descripcion">con estilo comidad y resistentes.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="🦋 LENTES DE SOL 🦋 Para tu día a día y para tus….jpg" alt="Smartwatch">
+          <h3>Lentes de sol</h3>
+          <p class="precio">L. 200.00</p>
+          <p class="descripcion">Para tu dia a dia.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="153755774775570680.jpg".jpg" alt="Smartwatch">
+          <h3>Tenis negros</h3>
+          <p class="precio">L. 800.00</p>
+          <p class="descripcion">comodos y resistentes.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+   
+        <div class="producto">
+          <img src="76209418689813577.jpg" alt="Smartwatch">
+          <h3>Tenis campus</h3>
+          <p class="precio">L. 1,200.00</p>
+          <p class="descripcion">De lo mejor en tenis.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="330310953942313520.jpg" alt="Smartwatch">
+          <h3>vestido</h3>
+          <p class="precio">L. 270.00</p>
+          <p class="descripcion">comodo pero fino.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="56928382800844094.jpg" alt="Smartwatch">
+          <h3>Conjunto de 3 piezas</h3>
+          <p class="precio">L. 1,200.00</p>
+          <p class="descripcion">El mejor conjunto de moda.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+
+
+      </div>
+    </section>
+
+    <section id="belleza" class="pagina categoria-pagina" style="display:none;">
+      <h2>Belleza</h2>
+      <div class="contenedor-productos">
+
+        <div class="producto">
+          <img src="WhatsApp Image 2026-07-25 at 3.08.37 PM.jpeg" alt="Exfoliante">
+          <h3>Exfoliante corporal</h3>
+          <p class="precio">L. 450.00</p>
+          <p class="descripcion">Aroma de vainilla y coco.</p>
+          <button class="agregar-carrito" data-nombre="Exfoliante corporal" data-precio="450">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="WhatsApp Image 2026-07-25 at 3.09.44 PM.jpeg" alt="Fragancias">
+          <h3>Fragancias</h3>
+          <p class="precio">L. 350.00</p>
+          <p class="descripcion">Aromas frescos y duraderos.</p>
+          <button class="agregar-carrito" data-nombre="Fragancias" data-precio="350">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="8514686791671202.jpg" alt="Smartwatch">
+          <h3>Cremas</h3>
+          <p class="precio">L. 200.00</p>
+          <p class="descripcion">lo mejor en el cuidado de la piel.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="9077636742572914.jpg" alt="Smartwatch">
+          <h3>locion + crema</h3>
+          <p class="precio">L. 350.00</p>
+          <p class="descripcion">lo mejor en bien estar.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="9077636743444023.jpg" alt="Smartwatch">
+          <h3>locion + crema</h3>
+          <p class="precio">L. 350.00</p>
+          <p class="descripcion">Lo mejor en bien estar.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="7036943163785365.jpg" alt="Smartwatch">
+          <h3>locion + crema 3</h3>
+          <p class="precio">L. 400.00</p>
+          <p class="descripcion">lo mejor en buen olor.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="14566398793523189.jpg" alt="Smartwatch">
+          <h3>Set de maquillaje</h3>
+          <p class="precio">L. 400.00</p>
+          <p class="descripcion">Lo mejor en maquillaje.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="33143747255310484.jpg" alt="Smartwatch">
+          <h3>gel</h3>
+          <p class="precio">L. 100.00</p>
+          <p class="descripcion">gel para saborear.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+
+      </div>
+    </section>
+
+    <section id="deportes" class="pagina categoria-pagina" style="display:none;">
+      <h2>Deportes</h2>
+      <div class="contenedor-productos">
+
+        <div class="producto">
+          <img src="básquet.jpg" alt="Balón">
+          <h3>Balón deportivo</h3>
+          <p class="precio">L. 450.00</p>
+          <p class="descripcion">Ideal para entrenamiento y diversión.</p>
+          <button class="agregar-carrito" data-nombre="Balón deportivo" data-precio="450">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="145100419238241630.jpg" alt="Ropa deportiva">
+          <h3>Ropa deportiva</h3>
+          <p class="precio">L. 1,700.00</p>
+          <p class="descripcion">Comodidad para tus entrenamientos.</p>
+          <button class="agregar-carrito" data-nombre="Ropa deportiva" data-precio="700">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="339177415693026244.jpg" alt="Smartwatch">
+          <h3>Rodiyera</h3>
+          <p class="precio">L. 200.00</p>
+          <p class="descripcion">Controla tus actividades diarias.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="Alubike DFW Bicicleta para mujer….jpg" alt="Smartwatch">
+          <h3>Bicicleta</h3>
+          <p class="precio">L. 1,700.00</p>
+          <p class="descripcion">Mejora tus actividades diarias.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="Campaign shoot.jpg" alt="Smartwatch">
+          <h3>Conjunto deportivo</h3>
+          <p class="precio">L. 1,000.00</p>
+          <p class="descripcion">Ayuda mejora y Controla tus actividades diarias.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="49750770880254551.jpg" alt="Smartwatch">
+          <h3>llavero</h3>
+          <p class="precio">L.  100.00</p>
+          <p class="descripcion">Mejor osecquio para un deportista .</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="38139928099808115.jpg" alt="Smartwatch">
+          <h3>Pulceras deportivas</h3>
+          <p class="precio">L. 100.00</p>
+          <p class="descripcion">El mejor accesorio para combinar con algo deportivo.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="8936899258618061.jpg" alt="Smartwatch">
+          <h3>Mangas deportivas</h3>
+          <p class="precio">L. 200.00</p>
+          <p class="descripcion">Ideales para tus actividades de ejercicio.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="En 𝗦𝗽𝗼𝗿𝘁 𝗖𝗲𝗻𝘁𝗲𝗿  encuentras todo lo que….jpg" alt="Smartwatch">
+          <h3>Conjunto deportivo</h3>
+          <p class="precio">L. 1,200.00</p>
+          <p class="descripcion">Ideal para todo deportista.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+
+      </div>
+    </section>
+
+    <section id="regalos" class="pagina categoria-pagina" style="display:none;">
+      <h2>Regalos</h2>
+      <div class="contenedor-productos">
+
+        <div class="producto">
+          <img src="cajas personalizadas con rosas y fotos.jpg" alt="Caja sorpresa">
+          <h3>Caja sorpresa personalizada</h3>
+          <p class="precio">L. 600.00</p>
+          <p class="descripcion">Un detalle especial para cualquier ocasión.</p>
+          <button class="agregar-carrito" data-nombre="Caja sorpresa personalizada" data-precio="600">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="make up.jpg" alt="Regalo elegante">
+          <h3>Regalo elegante</h3>
+          <p class="precio">L. 850.00</p>
+          <p class="descripcion">Sorprende a alguien especial.</p>
+          <button class="agregar-carrito" data-nombre="Regalo elegante" data-precio="850">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="Oso grande♥️.jpg" alt="Smartwatch">
+          <h3>Oso grande </h3>
+          <p class="precio">L. 500.00</p>
+          <p class="descripcion">Para que darle amor ala presona que amas.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="😍🖇️🦋.jpg" alt="Smartwatch">
+          <h3>Regalo ELEGANTE</h3>
+          <p class="precio">L. 700.00</p>
+          <p class="descripcion">sorprende con este detalle.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="50102614600441986.jpg" alt="Smartwatch">
+          <h3>Regalo bonito</h3>
+          <p class="precio">L. 200.00</p>
+          <p class="descripcion">Pequeños detalles grades emociones.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="48554502230058244.jpg" alt="Smartwatch">
+          <h3>Osito Pequeño</h3>
+          <p class="precio">L. 200.00</p>
+          <p class="descripcion">Sorprende sorprende.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="17803361026014945.jpg" alt="Smartwatch">
+          <h3>Regalo de Maquillaje</h3>
+          <p class="precio">L. 400.00</p>
+          <p class="descripcion">compralo y regalalo no te arrepentiras.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="6051780744974022.jpg" alt="Smartwatch">
+          <h3>Regalo en Tasa </h3>
+          <p class="precio">L. 200.00</p>
+          <p class="descripcion">Pequeño regalo buena impresion.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="2885187258370156.jpg" alt="Smartwatch">
+          <h3>Caja personalizada</h3>
+          <p class="precio">L. 900.00</p>
+          <p class="descripcion">grande♥️.</p>
+          <button class="agregar-carrito" data-nombre="Smartwatch deportivo" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+
+
+      </div>
+    </section>
+
+    <section id="ofertas" class="pagina categoria-pagina" style="display:none;">
+      <h2> Ofertas especiales</h2>
+      <div class="contenedor-productos">
+
+        <div class="producto">
+          <img src="14566398793523189.jpg" alt="Maquillaje">
+          <h3>Kit de maquillaje</h3>
+          <p class="precio">L. 400.00</p>
+          <p class="descripcion">Producto con descuento especial.</p>
+          <button class="agregar-carrito" data-nombre="Kit de maquillaje" data-precio="999">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="399553798217622946.jpg" alt="Oferta">
+          <h3>Producto destacado</h3>
+          <p class="precio">L. 1,200.00</p>
+          <p class="descripcion">Oferta limitada por tiempo especial.</p>
+          <button class="agregar-carrito" data-nombre="Producto destacado" data-precio="699">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="🦋 LENTES DE SOL 🦋 Para tu día a día y para tus….jpg" alt="Oferta">
+          <h3>Producto destacado</h3>
+          <p class="precio">L. 200.00</p>
+          <p class="descripcion">Oferta limitada por tiempo especial.</p>
+          <button class="agregar-carrito" data-nombre="Producto destacado" data-precio="699">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="Cámara de Seguridad WiFi TP-Link Tapo C200 Full HD Visión Nocturna 360° App Blanco.jpg" alt="Oferta">
+          <h3>Producto destacado</h3>
+          <p class="precio">L. 1,000.00</p>
+          <p class="descripcion">Oferta limitada por tiempo especial.</p>
+          <button class="agregar-carrito" data-nombre="Producto destacado" data-precio="699">
+            Agregar al carrito
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="novedades" class="pagina categoria-pagina" style="display:none;">
+      <h2> Novedades</h2>
+      <div class="contenedor-productos">
+
+        <div class="producto">
+          <img src="5559199537712084.jpg" alt="Nuevo lanzamiento">
+          <h3>Nuevo lanzamiento</h3>
+          <p class="precio">L. 1,200.00</p>
+          <p class="descripcion">Descubre nuestros nuevos productos.</p>
+          <button class="agregar-carrito" data-nombre="Nuevo lanzamiento" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+         <div class="producto">
+          <img src="¡¡¡AMAMOS LAS DONAS!!!.jpg" alt="Nuevo lanzamiento">
+          <h3>Nuevo lanzamiento</h3>
+          <p class="precio">L. 400.00</p>
+          <p class="descripcion">Descubre nuestros nuevos productos.</p>
+          <button class="agregar-carrito" data-nombre="Nuevo lanzamiento" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+         <div class="producto">
+          <img src="48 Of The Best Things On Amazon Prime People Are Most Adding to Wish Lists.jpg" alt="Nuevo lanzamiento">
+          <h3>Nuevo lanzamiento</h3>
+          <p class="precio">L. 700.00</p>
+          <p class="descripcion">Descubre nuestros nuevos productos.</p>
+          <button class="agregar-carrito" data-nombre="Nuevo lanzamiento" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+         <div class="producto">
+          <img src="4714774604023226.jpg" alt="Nuevo lanzamiento">
+          <h3>Nuevo lanzamiento</h3>
+          <p class="precio">L. 1,200.00</p>
+          <p class="descripcion">Descubre nuestros nuevos productos.</p>
+          <button class="agregar-carrito" data-nombre="Nuevo lanzamiento" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="Teclado Gamer Iluminado Usb Semi Mecânico Metal C_ Fio Bk-g2.jpg" alt="Nuevo lanzamiento">
+          <h3>Nuevo lanzamiento</h3>
+          <p class="precio">L. 400.00</p>
+          <p class="descripcion">Descubre nuestros nuevos productos.</p>
+          <button class="agregar-carrito" data-nombre="Nuevo lanzamiento" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="Безжичен рутер Dual Band TP-LINK AC1200 Archer C50 - eMAG_bg.jpg" alt="Nuevo lanzamiento">
+          <h3>Nuevo lanzamiento</h3>
+          <p class="precio">L. 1,200.00</p>
+          <p class="descripcion">Descubre nuestros nuevos productos.</p>
+          <button class="agregar-carrito" data-nombre="Nuevo lanzamiento" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="עכבר גיימינג ורוד לבן רוזה חדש 1600 DPI אופטי אלחוטי USB עכבר מחשב 2_4G מקלט עכבר דק מאוד עבור מחשב.jpg" alt="Nuevo lanzamiento">
+          <h3>Nuevo lanzamiento</h3>
+          <p class="precio">L. 399.99</p>
+          <p class="descripcion">Descubre nuestros nuevos productos.</p>
+          <button class="agregar-carrito" data-nombre="Nuevo lanzamiento" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <div class="producto">
+          <img src="Samsung A16 várias cores  128gb e 256gb  Confira….jpg" alt="Nuevo lanzamiento">
+          <h3>Nuevo lanzamiento</h3>
+          <p class="precio">L. 3,200.99</p>
+          <p class="descripcion">Descubre nuestros nuevos productos.</p>
+          <button class="agregar-carrito" data-nombre="Nuevo lanzamiento" data-precio="1200">
+            Agregar al carrito
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="blog" class="pagina" style="display:none;">
+      <h2>Blog</h2>
+      <!-- ==============================
+     BLOG
+============================== -->
+
+
+
+    
+
+    <p class="subtitulo-blog">
+        Consejos, ideas e inspiración para ti
+    </p>
+
+    <div class="contenedor-productos">
+
+
+        <!-- ARTÍCULO 1 -->
+
+        <div class="producto articulo-blog">
+
+            <img 
+                src="https://images.unsplash.com/photo-1468495244123-6c6c332eeece?auto=format&fit=crop&w=900&q=80"
+                alt="Accesorios tecnológicos"
+            >
+
+            <span class="categoria-blog">
+                TECNOLOGÍA
+            </span>
+
+            <h3>
+                10 accesorios tecnológicos que debes tener
+            </h3>
+
+            <p class="descripcion">
+                Descubre algunos accesorios tecnológicos que pueden
+                hacer más práctico tu día a día.
+            </p>
+
+        </div>
+
+
+        <!-- ARTÍCULO 2 -->
+
+        <div class="producto articulo-blog">
+
+            <img 
+                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
+                alt="Audífonos"
+            >
+
+            <span class="categoria-blog">
+                TECNOLOGÍA
+            </span>
+
+            <h3>
+                ¿Cómo elegir unos buenos audífonos?
+            </h3>
+
+            <p class="descripcion">
+                Conoce algunos aspectos importantes que puedes
+                considerar antes de elegir tus próximos audífonos.
+            </p>
+
+        </div>
+
+
+        <!-- ARTÍCULO 3 -->
+
+        <div class="producto articulo-blog">
+
+            <img 
+                src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80"
+                alt="Celular"
+            >
+
+            <span class="categoria-blog">
+                TECNOLOGÍA
+            </span>
+
+            <h3>
+                Consejos para cuidar tu celular
+            </h3>
+
+            <p class="descripcion">
+                Pequeños hábitos que pueden ayudarte a mantener
+                tu dispositivo en mejores condiciones.
+            </p>
+
+        </div>
+
+
+        <!-- ARTÍCULO 4 -->
+
+        <div class="producto articulo-blog">
+
+            <img 
+                src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=80"
+                alt="Computadora"
+            >
+
+            <span class="categoria-blog">
+                TECNOLOGÍA
+            </span>
+
+            <h3>
+                Accesorios que facilitan tu día a día
+            </h3>
+
+            <p class="descripcion">
+                Conoce algunos accesorios prácticos para estudiar,
+                trabajar y disfrutar de tu tiempo libre.
+            </p>
+
+        </div>
+
+
+        <!-- ARTÍCULO 5 -->
+
+        <div class="producto articulo-blog">
+
+            <img 
+                src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80"
+                alt="Moda"
+            >
+
+            <span class="categoria-blog">
+                MODA
+            </span>
+
+            <h3>
+                Ideas para combinar tus prendas favoritas
+            </h3>
+
+            <p class="descripcion">
+                Descubre diferentes ideas para crear combinaciones
+                con tus prendas favoritas.
+            </p>
+
+        </div>
+
+
+        <!-- ARTÍCULO 6 -->
+
+        <div class="producto articulo-blog">
+
+            <img 
+                src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80"
+                alt="Accesorios de moda"
+            >
+
+            <span class="categoria-blog">
+                MODA
+            </span>
+
+            <h3>
+                Accesorios para complementar tu outfit
+            </h3>
+
+            <p class="descripcion">
+                Los pequeños detalles pueden darle un toque
+                diferente a cualquier conjunto.
+            </p>
+
+        </div>
+
+
+        <!-- ARTÍCULO 7 -->
+
+        <div class="producto articulo-blog">
+
+            <img 
+                src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80"
+                alt="Productos de belleza"
+            >
+
+            <span class="categoria-blog">
+                BELLEZA
+            </span>
+
+            <h3>
+                Consejos para organizar tus productos de belleza
+            </h3>
+
+            <p class="descripcion">
+                Ideas sencillas para mantener tus productos
+                organizados y fáciles de encontrar.
+            </p>
+
+        </div>
+
+
+        <!-- ARTÍCULO 8 -->
+
+        <div class="producto articulo-blog">
+
+            <img 
+                src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80"
+                alt="Cuidado personal"
+            >
+
+            <span class="categoria-blog">
+                BELLEZA
+            </span>
+
+            <h3>
+                Accesorios básicos para tu rutina
+            </h3>
+
+            <p class="descripcion">
+                Conoce algunos accesorios que pueden complementar
+                tu rutina diaria de cuidado personal.
+            </p>
+
+        </div>
+
+
+        <!-- ARTÍCULO 9 -->
+
+        <div class="producto articulo-blog">
+
+            <img 
+                src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80"
+                alt="Organización del hogar"
+            >
+
+            <span class="categoria-blog">
+                HOGAR
+            </span>
+
+            <h3>
+                Ideas para organizar tu habitación
+            </h3>
+
+            <p class="descripcion">
+                Consejos sencillos para aprovechar mejor los
+                espacios de tu hogar.
+            </p>
+
+        </div>
+
+
+        <!-- ARTÍCULO 10 -->
+
+        <div class="producto articulo-blog">
+
+            <img 
+                src="https://images.unsplash.com/photo-1556912173-3bb406ef7e77?auto=format&fit=crop&w=900&q=80"
+                alt="Cocina"
+            >
+
+            <span class="categoria-blog">
+                HOGAR
+            </span>
+
+            <h3>
+                Accesorios que hacen tu hogar más práctico
+            </h3>
+
+            <p class="descripcion">
+                Descubre algunos accesorios que pueden facilitar
+                diferentes tareas del hogar.
+            </p>
+
+        </div>
+
+
+        <!-- ARTÍCULO 11 -->
+
+        <div class="producto articulo-blog">
+
+            <img 
+                src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80"
+                alt="Ideas de regalos"
+            >
+
+            <span class="categoria-blog">
+                REGALOS
+            </span>
+
+            <h3>
+                10 ideas de regalos para sorprender
+            </h3>
+
+            <p class="descripcion">
+                Encuentra inspiración para elegir un detalle
+                especial para alguien importante.
+            </p>
+
+        </div>
+
+
+        <!-- ARTÍCULO 12 -->
+
+        <div class="producto articulo-blog">
+
+            <img 
+                src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=80"
+                alt="Regalo especial"
+            >
+
+            <span class="categoria-blog">
+                REGALOS
+            </span>
+
+            <h3>
+                Ideas de regalos para tu mejor amiga
+            </h3>
+
+            <p class="descripcion">
+                Algunas ideas bonitas para sorprender a una
+                persona especial.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+    
+
+    <section id="contacto" class="pagina contacto" style="display:none;">
+      <h2>Contacto</h2>
+      <div class="contenedor-contacto">
+
+        <div class="tarjeta-contacto">
+          <i class="fa-brands fa-whatsapp"></i>
+          <h3>WhatsApp</h3>
+          <p>Comunícate con nosotros rápidamente.</p>
+          <a href="https://wa.me/50494043664" target="_blank">Escribir ahora</a>
+        </div>
+
+        <div class="tarjeta-contacto">
+          <i class="fa-solid fa-envelope"></i>
+          <h3>Correo electrónico</h3>
+          <p>Envíanos tus consultas.</p>
+          <a href="mailto:todoexpress@gmail.com">Enviar correo</a>
+        </div>
+
+        <div class="tarjeta-contacto">
+          <i class="fa-solid fa-phone"></i>
+          <h3>Teléfono</h3>
+          <p>Atención al cliente.</p>
+          <a href="tel:+50494043664">Llamar</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Modal/Ventana lateral del carrito -->
+<div id="modal-carrito" class="carrito-modal">
+  <div class="contenido-carrito">
+    <span id="cerrar-carrito" class="cerrar">&times;</span>
+    <h2>Tu Carrito</h2>
+    <ul id="lista-carrito"></ul>
+    <p>Total: L. <span id="total">0.00</span></p>
+    <button id="vaciar-carrito">Vaciar Carrito</button>
+  </div>
+</div>
+
+  </div>
+
+  <footer>
+    <div class="contenedor-footer">
+
+      <div>
+        <h3>TodoExpress</h3>
+        <p>Todo lo que necesitas, en un solo lugar.</p>
+      </div>
+
+      <div>
+        <h3>Información</h3>
+        <ul>
+          <li><a href="sobre_nosotros.html">Sobre nosotros</a></li>
+          <li><a href="privacidad.html">Política de privacidad</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Categorías</h3>
+        <ul>
+          <li><a href="#" onclick="mostrarPagina('tecnologia')">Tecnología</a></li>
+          <li><a href="#" onclick="mostrarPagina('moda')">Moda</a></li>
+          <li><a href="#" onclick="mostrarPagina('belleza')">Belleza</a></li>
+          <li><a href="#" onclick="mostrarPagina('hogar')">Hogar</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Síguenos</h3>
+        <div class="redes">
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 TodoExpress | Todos los derechos reservados.
+    </div>
+  </footer>
+
+  
+
+  <script>
+    function mostrarPagina(idPagina) {
+      // Seleccionar todas las páginas/secciones
+      const paginas = document.querySelectorAll('.pagina');
+      
+      // Ocultar todas
+      paginas.forEach(pagina => {
+        pagina.style.display = 'none';
+      });
+
+      // Mostrar la seleccionada
+      const paginaObjetivo = document.getElementById(idPagina);
+      if (paginaObjetivo) {
+        paginaObjetivo.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Slider
+  const slides = document.querySelectorAll(".slide");
+  const puntos = document.querySelectorAll(".puntos span");
+  const anterior = document.querySelector(".anterior");
+  const siguiente = document.querySelector(".siguiente");
+  let indice = 0;
+
+  function mostrarSlide(nuevoIndice) {
+    if (!slides.length) return;
+    indice = (nuevoIndice + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle("activo", i === indice));
+    puntos.forEach((punto, i) => punto.classList.toggle("activo", i === indice));
+  }
+  anterior?.addEventListener("click", () => mostrarSlide(indice - 1));
+  siguiente?.addEventListener("click", () => mostrarSlide(indice + 1));
+  puntos.forEach((punto, i) => punto.addEventListener("click", () => mostrarSlide(i)));
+  if (slides.length) setInterval(() => mostrarSlide(indice + 1), 3000);
+
+  // Carrito
+  const clave = "todoexpress-carrito";
+  let carrito = JSON.parse(localStorage.getItem(clave) || "[]");
+  const modal = document.getElementById("modal-carrito");
+  const lista = document.getElementById("lista-carrito");
+  const contador = document.getElementById("contador-carrito");
+  const total = document.getElementById("total");
+
+  const dinero = (valor) => Number(valor).toLocaleString("es-HN", {
+    minimumFractionDigits: 2, maximumFractionDigits: 2
+  });
+
+  function guardarYActualizar() {
+    localStorage.setItem(clave, JSON.stringify(carrito));
+    lista.innerHTML = "";
+    let unidades = 0, suma = 0;
+
+    carrito.forEach((producto, indiceProducto) => {
+      unidades += producto.cantidad;
+      suma += producto.precio * producto.cantidad;
+      const li = document.createElement("li");
+      li.innerHTML = `<span>${producto.nombre}<br><small>L. ${dinero(producto.precio)} × ${producto.cantidad}</small></span>
+        <button class="carrito-accion" data-accion="restar" data-indice="${indiceProducto}">−</button>
+        <button class="carrito-accion" data-accion="sumar" data-indice="${indiceProducto}">+</button>
+        <button class="carrito-accion eliminar-producto" data-accion="eliminar" data-indice="${indiceProducto}">×</button>`;
+      lista.appendChild(li);
+    });
+    contador.textContent = unidades;
+    total.textContent = dinero(suma);
+  }
+
+  // Un solo listener para todos los botones, incluso los que están en
+  // páginas ocultas al abrir la tienda (Tecnología, Hogar, Ofertas, etc.).
+  document.addEventListener("click", (evento) => {
+    const boton = evento.target.closest(".agregar-carrito");
+    if (!boton) return;
+
+    const tarjeta = boton.closest(".producto");
+    const nombre = tarjeta?.querySelector("h3")?.textContent.trim() || boton.dataset.nombre;
+    const textoPrecio = tarjeta?.querySelector(".precio")?.textContent || boton.dataset.precio;
+    const precio = Number(textoPrecio.replace(/[^0-9.,]/g, "").replace(/,/g, ""));
+    if (!nombre || !Number.isFinite(precio)) return;
+
+    const existente = carrito.find((producto) => producto.nombre === nombre);
+    if (existente) existente.cantidad++;
+    else carrito.push({ nombre, precio, cantidad: 1 });
+    guardarYActualizar();
+  });
+
+  lista.addEventListener("click", (evento) => {
+    const boton = evento.target.closest("button[data-accion]");
+    if (!boton) return;
+    const i = Number(boton.dataset.indice);
+    if (boton.dataset.accion === "sumar") carrito[i].cantidad++;
+    if (boton.dataset.accion === "restar") {
+      carrito[i].cantidad--;
+      if (carrito[i].cantidad === 0) carrito.splice(i, 1);
+    }
+    if (boton.dataset.accion === "eliminar") carrito.splice(i, 1);
+    guardarYActualizar();
+  });
+
+  document.getElementById("abrirCarrito")?.addEventListener("click", () => modal.style.display = "block");
+  document.getElementById("cerrar-carrito")?.addEventListener("click", () => modal.style.display = "none");
+  document.getElementById("vaciar-carrito")?.addEventListener("click", () => {
+    carrito = [];
+    guardarYActualizar();
+  });
+  modal?.addEventListener("click", (evento) => {
+    if (evento.target === modal) modal.style.display = "none";
+  });
+  guardarYActualizar();
+});
+</script>
+
+</body>
+</html>
